@@ -1,6 +1,3 @@
-cd ~/my-website
-mkdir -p .github/workflows
-cat > .github/workflows/test.yml << 'EOF'
 name: Test Website
 on:
   push:
