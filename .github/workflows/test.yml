@@ -1,0 +1,22 @@
+cd ~/my-website
+mkdir -p .github/workflows
+cat > .github/workflows/test.yml << 'EOF'
+name: Test Website
+on:
+  push:
+    branches: [ main ]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
+      - name: Check files exist
+        run: |
+          ls -l
+          test -f index.html && echo "index.html OK"
+          test -f about.html && echo "about.html OK"
+          test -f style.css && echo "style.css OK"
+          test -f docker-compose.yml && echo "compose OK"
+      - name: Test Docker Build
+        run: docker build -t my-website-test .
